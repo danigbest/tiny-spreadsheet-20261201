@@ -1,6 +1,6 @@
 import fs from'node:fs';
 const A='#DIV/0!',B='#VALUE!',C='#REF!',D='#NAME?',E='#N/A',F='#NUM!',G='#CIRC!';
-const X=v=>v&&typeof v=='object'&&'e'in v,Y=v=>v&&typeof v=='object'&&'r'in v,$=isFinite,K=c=>{throw c};
+const O=v=>v&&typeof v=='object',X=v=>O(v)&&'e'in v,Y=v=>O(v)&&'r'in v,$=isFinite,K=c=>{throw c};
 const TN=/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?%?$/;
 const AR={SUM:199,AVERAGE:199,MIN:199,MAX:199,COUNT:199,CONCAT:199,IF:203,VLOOKUP:304,INDEX:203,MATCH:203,LEFT:102,RIGHT:102,LEN:101,DATE:303,YEAR:101,MONTH:101,DAY:101};
 function H(v,k){if(Y(v))K(B);if(v==null)return[0,'',false][k];if(typeof v=='number')return k==0?v:k==1?''+(+v.toPrecision(15)):!!v;if(typeof v=='boolean')return k==0?+v:k==1?(v?'TRUE':'FALSE'):v;if(k==1)return v;if(k==2){let s=v.toLowerCase();if(s=='true'|s=='false')return s=='true';K(B)}let s=v.trim();if(!TN.test(s))K(B);return s.endsWith('%')?+s.slice(0,-1)/100:+s}
